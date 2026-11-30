@@ -17,7 +17,12 @@ elif Task == "2":
     text = input()
     arrayToPrint = []
     arrayToPrint = Backend.Encrypt(text)
+    
     print(" ".join(str(value) for value in arrayToPrint))
     
+
+
+
+
 
 print("script ended")
