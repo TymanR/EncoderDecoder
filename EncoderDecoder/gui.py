@@ -1,7 +1,12 @@
 
-
+import lib
 
 import tkinter as tk
+
+partsToDisplay = [] # fills in DoMagic()
+
+WhatToDo = ""  # encrypt or decrypt
+# TextToDoMagicWith = "" want to fill it when DoMagicBtn is pressed, like txttodomagicw = UsersTxtBox.get(), maybe will implement it later 
 
 
 root = tk.Tk()
@@ -18,7 +23,7 @@ btnsFrame.columnconfigure(0, weight=1, minsize=50)
 btnsFrame.columnconfigure(1, weight=1, minsize=50)
 
 
-EncodeBtn = tk.Button(btnsFrame, text="Encode", font=('Arial', 18) ,command=lambda: ChangeState("encode"))
+EncodeBtn = tk.Button(btnsFrame, text="Encrypt", font=('Arial', 18) ,command=lambda: ChangeState("encrypt"))
 EncodeBtn.grid(row=0,column=0, sticky=tk.W+tk.E)
 
 
@@ -28,26 +33,40 @@ DecodeBtn.grid(row=0,column=1, sticky=tk.W+tk.E)
 btnsFrame.pack(fill='x')
 
 
-UserChoiceLabel = tk.Label(root, text="" , font=('Arial', 14))
+UserChoiceLabel = tk.Label(root, text="You selected:" , font=('Arial', 14))
 UserChoiceLabel.pack()
 
+
+
+UsersTextTxtBox = tk.Entry(root)
+UsersTextTxtBox.pack()
+
+
+DoMagicBtn = tk.Button(root, text="Do Magic", font=('Arial', 18), command=lambda: DoMagic(WhatToDo, UsersTextTxtBox.get()))
+DoMagicBtn.pack()
+
+
+OutputLabel = tk.Label(root, text="Your output:", font=('Arial', 13))
+OutputLabel.pack()
+
+
+
 def ChangeState(action):
-      if action == "encode":
+      global WhatToDo
+      if action == "encrypt":
           UserChoiceLabel.config(text="You selected: Encode")
+          WhatToDo = "encrypt"
       elif action == "decode":
           UserChoiceLabel.config(text="You selected: Decode")
+          WhatToDo = "decode"
 
+def DoMagic(EnOrDecode, ChangeText):
+     if EnOrDecode == "encrypt":
+          partsToDisplay =lib.Backend.Encrypt(ChangeText)
+          OutputLabel.config(text=" ".join(str(value) for value in partsToDisplay))
 
-
-
-
-
-
-
-
-
-
-
+     elif EnOrDecode == "decode":
+          OutputLabel.config(text="will be added later")
 
 
 
