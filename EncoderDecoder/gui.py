@@ -6,7 +6,7 @@ import tkinter as tk
 partsToDisplay = [] # fills in DoMagic()
 
 WhatToDo = ""  # encrypt or decrypt
-# TextToDoMagicWith = "" want to fill it when DoMagicBtn is pressed, like txttodomagicw = UsersTxtBox.get(), maybe will implement it later 
+TextToBeSaved = "" # want to fill it when DoMagicBtn is pressed, like txttodomagicw = UsersTxtBox.get(), maybe will implement it later
 
 
 root = tk.Tk()
@@ -62,11 +62,21 @@ def ChangeState(action):
 
 def DoMagic(EnOrDecode, ChangeText):
      if EnOrDecode == "encrypt":
+          global TextToBeSaved
           partsToDisplay =lib.Backend.Encrypt(ChangeText)
-          OutputLabel.config(text=" ".join(str(value) for value in partsToDisplay))
+          TextToBeSaved = " ".join(str(value) for value in partsToDisplay)
+          OutputLabel.config(text=TextToBeSaved)
 
      elif EnOrDecode == "decode":
           OutputLabel.config(text="will be added later")
+
+
+SaveBtn = tk.Button(root, text="Save output" , command=lambda: Save(TextToBeSaved))
+SaveBtn.pack()
+
+def Save(ToSave):
+    with open('output.txt', 'w') as output:
+        output.write(ToSave)
 
 
 
